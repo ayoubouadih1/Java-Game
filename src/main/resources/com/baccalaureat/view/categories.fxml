@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="20" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.baccalaureat.controller.CategoriesController" stylesheets="@styles.css">
+   <children>
+      <Label text="📋 Gestion des Catégories" textAlignment="CENTER" styleClass="title">
+         <font>
+            <Font name="System Bold" size="28.0" />
+         </font>
+      </Label>
+      <Separator prefWidth="700.0" />
+      <VBox spacing="15" styleClass="vbox-container">
+         <children>
+            <HBox spacing="15" alignment="CENTER_LEFT">
+               <children>
+                  <Label text="Nom de la catégorie:" styleClass="subtitle">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="txtCategoryName" prefWidth="300.0" />
+                  <Button fx:id="btnAdd" mnemonicParsing="false" onAction="#onAddClick" text="➕ Ajouter" styleClass="button-primary" prefWidth="120.0" />
+                  <Button fx:id="btnUpdate" mnemonicParsing="false" onAction="#onUpdateClick" text="✏️ Modifier" styleClass="button-secondary" prefWidth="120.0" />
+                  <Button fx:id="btnDelete" mnemonicParsing="false" onAction="#onDeleteClick" text="🗑️ Supprimer" styleClass="button" prefWidth="120.0" />
+               </children>
+            </HBox>
+         </children>
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+      </VBox>
+      <TableView fx:id="tableView" prefHeight="400.0" styleClass="table-view">
+         <columns>
+            <TableColumn fx:id="colName" prefWidth="800.0" text="Nom de la Catégorie" />
+         </columns>
+      </TableView>
+      <HBox alignment="CENTER">
+         <children>
+            <Button fx:id="btnBack" mnemonicParsing="false" onAction="#onBackClick" text="⬅️ Retour au Menu" styleClass="button-secondary" prefWidth="200.0" prefHeight="45.0">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+         </children>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="20.0" left="30.0" right="30.0" top="20.0" />
+   </padding>
+</VBox>

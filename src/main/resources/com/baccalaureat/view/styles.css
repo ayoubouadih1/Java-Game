@@ -1,0 +1,261 @@
+/* Style principal pour Baccalauréat+ */
+
+.root {
+    -fx-background-color: linear-gradient(to bottom, #667eea 0%, #764ba2 100%);
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* Titres */
+.title {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 2);
+}
+
+.subtitle {
+    -fx-font-size: 18px;
+    -fx-text-fill: #f0f0f0;
+    -fx-font-weight: bold;
+}
+
+/* Boutons principaux */
+.button {
+    -fx-background-color: linear-gradient(to bottom, #ff6b6b, #ee5a6f);
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 30;
+    -fx-background-radius: 25px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 8, 0, 0, 2);
+    -fx-border-radius: 25px;
+}
+
+.button:hover {
+    -fx-background-color: linear-gradient(to bottom, #ff5252, #d32f2f);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 12, 0, 0, 3);
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.button:pressed {
+    -fx-background-color: linear-gradient(to bottom, #d32f2f, #b71c1c);
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.button-primary {
+    -fx-background-color: linear-gradient(to bottom, #4ecdc4, #44a08d);
+}
+
+.button-primary:hover {
+    -fx-background-color: linear-gradient(to bottom, #26a69a, #00897b);
+}
+
+.button-secondary {
+    -fx-background-color: linear-gradient(to bottom, #ffe66d, #ffd93d);
+    -fx-text-fill: #333;
+}
+
+.button-secondary:hover {
+    -fx-background-color: linear-gradient(to bottom, #ffd93d, #ffc107);
+}
+
+/* Labels */
+.label {
+    -fx-text-fill: white;
+}
+
+.label-letter {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffe66d;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 10, 0, 0, 2);
+    -fx-background-color: rgba(255,255,255,0.2);
+    -fx-background-radius: 15px;
+    -fx-padding: 10 20;
+}
+
+.label-timer {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.label-player {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffe66d;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 5, 0, 0, 1);
+}
+
+/* Champs de texte */
+.text-field {
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-border-color: #667eea;
+    -fx-border-radius: 10px;
+    -fx-border-width: 2px;
+    -fx-padding: 10;
+    -fx-font-size: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 1);
+}
+
+.text-field:focused {
+    -fx-border-color: #ffe66d;
+    -fx-border-width: 3px;
+    -fx-effect: dropshadow(gaussian, rgba(255,230,109,0.5), 10, 0, 0, 2);
+}
+
+.text-field:disabled {
+    -fx-background-color: #e0e0e0;
+    -fx-text-fill: #666;
+}
+
+/* VBox et conteneurs */
+.vbox-container {
+    -fx-background-color: rgba(255,255,255,0.95);
+    -fx-background-radius: 20px;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0, 0, 5);
+}
+
+.vbox-player {
+    -fx-background-color: rgba(255,255,255,0.9);
+    -fx-background-radius: 15px;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 3);
+    -fx-border-color: #667eea;
+    -fx-border-width: 2px;
+    -fx-border-radius: 15px;
+}
+
+.vbox-player.player1 {
+    -fx-border-color: #4ecdc4;
+    -fx-background-color: rgba(78,205,196,0.1);
+}
+
+.vbox-player.player2 {
+    -fx-border-color: #ff6b6b;
+    -fx-background-color: rgba(255,107,107,0.1);
+}
+
+/* Progress Bar */
+.progress-bar {
+    -fx-background-color: rgba(255,255,255,0.3);
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+}
+
+.progress-bar .track {
+    -fx-background-color: rgba(255,255,255,0.3);
+    -fx-background-radius: 10px;
+}
+
+.progress-bar .bar {
+    -fx-background-color: linear-gradient(to right, #4ecdc4, #44a08d);
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(78,205,196,0.5), 5, 0, 0, 1);
+}
+
+/* Table View */
+.table-view {
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 3);
+}
+
+.table-view .column-header {
+    -fx-background-color: linear-gradient(to bottom, #667eea, #764ba2);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #ffe66d;
+    -fx-text-fill: #333;
+}
+
+/* ScrollPane */
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical {
+    -fx-background-color: rgba(255,255,255,0.3);
+    -fx-background-radius: 10px;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #667eea;
+    -fx-background-radius: 10px;
+}
+
+/* Separator */
+.separator {
+    -fx-background-color: rgba(255,255,255,0.5);
+}
+
+/* Alert/Dialog */
+.dialog-pane {
+    -fx-background-color: white;
+    -fx-background-radius: 15px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0, 0, 5);
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: linear-gradient(to bottom, #667eea, #764ba2);
+    -fx-background-radius: 15 15 0 0;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+}
+
+/* Catégorie labels */
+.category-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333;
+    -fx-padding: 5 0;
+}
+
+/* Champs de réponse valides */
+.answer-valid {
+    -fx-background-color: #c8e6c9;
+    -fx-border-color: #4caf50;
+}
+
+/* Champs de réponse invalides */
+.answer-invalid {
+    -fx-background-color: #ffcdd2;
+    -fx-border-color: #f44336;
+}
+
+/* Card style */
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 15px;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 3);
+}
+
+/* Animation pour les boutons */
+@keyframes pulse {
+    from {
+        -fx-scale-x: 1.0;
+        -fx-scale-y: 1.0;
+    }
+    to {
+        -fx-scale-x: 1.05;
+        -fx-scale-y: 1.05;
+    }
+}

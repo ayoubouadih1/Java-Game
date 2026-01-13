@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="30" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.baccalaureat.controller.MainController" stylesheets="@styles.css">
+   <children>
+      <VBox alignment="CENTER" spacing="10">
+         <children>
+            <Label fx:id="lblTitle" text="🎮 Baccalauréat+ 🎮" textAlignment="CENTER" styleClass="title">
+               <font>
+                  <Font name="System Bold" size="42.0" />
+               </font>
+            </Label>
+            <Label text="لعبة الحروف" textAlignment="CENTER" styleClass="subtitle">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Label>
+         </children>
+      </VBox>
+      <Separator prefWidth="600.0" />
+      <VBox alignment="CENTER" spacing="20" styleClass="vbox-container">
+         <children>
+            <Button fx:id="btnSolo" mnemonicParsing="false" onAction="#onSoloClick" prefHeight="60.0" prefWidth="350.0" text="🎯 Mode Solo" styleClass="button-primary">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Button>
+            <Button fx:id="btnMultiplayer" mnemonicParsing="false" onAction="#onMultiplayerClick" prefHeight="60.0" prefWidth="350.0" text="👥 Mode Multijoueur" styleClass="button">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Button>
+            <Button fx:id="btnManageCategories" mnemonicParsing="false" onAction="#onManageCategoriesClick" prefHeight="60.0" prefWidth="350.0" text="📋 Gérer les Catégories" styleClass="button-secondary">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Button>
+            <Button fx:id="btnSettings" mnemonicParsing="false" onAction="#onSettingsClick" prefHeight="60.0" prefWidth="350.0" text="⚙️ Paramètres" styleClass="button-secondary">
+               <font>
+                  <Font size="18.0" />
+               </font>
+            </Button>
+         </children>
+         <padding>
+            <Insets bottom="30.0" left="30.0" right="30.0" top="30.0" />
+         </padding>
+      </VBox>
+   </children>
+   <padding>
+      <Insets bottom="50.0" left="50.0" right="50.0" top="50.0" />
+   </padding>
+</VBox>

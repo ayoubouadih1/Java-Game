@@ -1,0 +1,1367 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{geometry}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{tikz}
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usetikzlibrary{shapes,arrows,positioning,calc}
+
+% Configuration de la page
+\geometry{left=2.5cm,right=2.5cm,top=3cm,bottom=3cm}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\leftmark}
+\fancyhead[R]{\thepage}
+\fancyfoot[C]{Baccalauréat+ - Documentation Technique Complète}
+
+% Configuration des couleurs pour le code
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+\definecolor{keywordcolor}{rgb}{0.13,0.13,0.44}
+
+% Configuration de listings pour Java
+\lstdefinestyle{javastyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{keywordcolor}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4,
+    language=Java,
+    frame=single,
+    rulecolor=\color{codegray}
+}
+
+\lstdefinestyle{sqlstyle}{
+    backgroundcolor=\color{backcolour},
+    keywordstyle=\color{keywordcolor}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    language=SQL,
+    frame=single
+}
+
+\lstdefinestyle{bashstyle}{
+    backgroundcolor=\color{backcolour},
+    basicstyle=\ttfamily\footnotesize,
+    language=Bash,
+    frame=single
+}
+
+\lstset{style=javastyle}
+
+% Configuration des titres
+\titleformat{\section}
+  {\Large\bfseries\color{blue!70!black}}
+  {\thesection}{1em}{}
+  [\titlerule[0.8pt]]
+
+\titleformat{\subsection}
+  {\large\bfseries\color{blue!50!black}}
+  {\thesubsection}{1em}{}
+
+% Titre et auteur
+\title{
+    \vspace{2cm}
+    \huge\textbf{Baccalauréat+}\\
+    \Large Application Desktop Java - لعبة الحروف\\
+    \vspace{1cm}
+    \large Documentation Technique Complète et Détaillée\\
+    \vspace{0.5cm}
+    \normalsize Analyse Architecture, Implémentation et Fonctionnalités
+    \vspace{2cm}
+}
+\author{
+    Développé dans le cadre du Module Java Avancé\\
+    \vspace{0.5cm}
+    \textit{Pr. Mohammed Reda CHBIHI}\\
+    \vspace{1cm}
+    \small Année académique 2025-2026
+}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\newpage
+
+\tableofcontents
+\newpage
+\listoffigures
+\newpage
+
+\section{Introduction Générale}
+
+\subsection{Vue d'ensemble du Projet}
+
+\textbf{Baccalauréat+} (لعبة الحروف) est une application desktop Java développée avec le framework JavaFX qui implémente le jeu traditionnel du Baccalauréat. Ce projet représente une implémentation moderne et complète d'un jeu classique, intégrant des technologies avancées telles que :
+
+\begin{itemize}
+    \item Interface graphique moderne avec JavaFX
+    \item Base de données SQLite pour la persistance
+    \item Validation intelligente des mots via APIs externes
+    \item Multijoueur en ligne via Firebase Realtime Database
+    \item Architecture modulaire suivant le pattern MVC
+\end{itemize}
+
+L'application permet aux utilisateurs de jouer au jeu du Baccalauréat dans différents modes (solo, multijoueur local, multijoueur en ligne) tout en bénéficiant d'une validation automatique des mots et d'une interface utilisateur intuitive.
+
+\subsection{Contexte et Objectifs}
+
+\subsubsection{Contexte Pédagogique}
+
+Ce projet a été développé dans le cadre du Module Java Avancé, visant à démontrer la maîtrise des concepts suivants :
+
+\begin{enumerate}
+    \item \textbf{Programmation Orientée Objet} : Utilisation des principes SOLID, design patterns
+    \item \textbf{Interfaces Graphiques} : Développement avec JavaFX et FXML
+    \item \textbf{Persistance de Données} : Gestion de base de données avec SQLite et JDBC
+    \item \textbf{Communication Réseau} : Intégration d'APIs REST et Firebase
+    \item \textbf{Architecture Logicielle} : Pattern MVC, séparation des responsabilités
+\end{enumerate}
+
+\subsubsection{Objectifs Techniques}
+
+Les objectifs techniques du projet sont :
+
+\begin{description}
+    \item[Modularité] Architecture modulaire permettant l'évolution et la maintenance
+    \item[Scalabilité] Structure permettant l'ajout de nouvelles fonctionnalités
+    \item[Maintenabilité] Code propre, documenté et suivant les conventions Java
+    \item[Performance] Optimisation des requêtes base de données et gestion du cache
+    \item[Sécurité] Gestion sécurisée des données et prévention des injections SQL
+    \item[Expérience Utilisateur] Interface intuitive et réactive
+\end{description}
+
+\subsection{Stack Technologique}
+
+\subsubsection{Langages et Frameworks}
+
+\begin{longtable}{|p{4cm}|p{10cm}|}
+\hline
+\textbf{Technologie} & \textbf{Version et Description} \\
+\hline
+\endfirsthead
+\hline
+\textbf{Technologie} & \textbf{Version et Description} \\
+\hline
+\endhead
+\hline
+Java & Version 17 (LTS) - Langage principal, utilisation des fonctionnalités modernes (records, pattern matching) \\
+\hline
+JavaFX & Version 21 - Framework d'interface graphique, séparation vue/contrôleur via FXML \\
+\hline
+SQLite & Version 3.44.1.0 - Base de données embarquée, pas de serveur requis \\
+\hline
+OkHttp & Version 4.12.0 - Client HTTP asynchrone pour les appels API REST \\
+\hline
+Gson & Version 2.10.1 - Sérialisation/désérialisation JSON, parsing des réponses API \\
+\hline
+Firebase Admin SDK & Version 9.2.0 - Intégration Firebase pour le multijoueur en ligne \\
+\hline
+Maven & Version 3.6+ - Gestion des dépendances, build automatisé \\
+\hline
+SLF4J & Version 2.0.9 - Framework de logging, abstraction des logs \\
+\hline
+\end{longtable}
+
+\subsubsection{Outils de Développement}
+
+\begin{itemize}
+    \item \textbf{Maven} : Build tool, gestion des dépendances
+    \item \textbf{Git} : Contrôle de version
+    \item \textbf{IDE} : Compatible avec IntelliJ IDEA, Eclipse, NetBeans
+    \item \textbf{SQLite Browser} : Visualisation de la base de données
+\end{itemize}
+
+\section{Architecture du Projet}
+
+\subsection{Pattern de Conception : Model-View-Controller (MVC)}
+
+Le projet suit rigoureusement le pattern MVC, garantissant une séparation claire des responsabilités et facilitant la maintenance et l'évolution du code.
+
+\subsubsection{Principe du Pattern MVC}
+
+\begin{description}
+    \item[\textbf{Model (Modèle)}] 
+    Contient la logique métier et les données. Les classes du modèle représentent les entités du domaine (Category, Word, GameSession) et les opérations sur ces entités.
+    
+    \item[\textbf{View (Vue)}]
+    Représente l'interface utilisateur. Dans ce projet, les vues sont définies en FXML, permettant une séparation complète entre la présentation et la logique.
+    
+    \item[\textbf{Controller (Contrôleur)}]
+    Fait le lien entre la vue et le modèle. Les contrôleurs gèrent les événements utilisateur, appellent les services appropriés, et mettent à jour la vue.
+\end{description}
+
+\subsubsection{Avantages de cette Architecture}
+
+\begin{itemize}
+    \item \textbf{Séparation des préoccupations} : Chaque composant a une responsabilité unique
+    \item \textbf{Testabilité} : Les composants peuvent être testés indépendamment
+    \item \textbf{Maintenabilité} : Modifications isolées, impact limité
+    \item \textbf{Réutilisabilité} : Les modèles et services peuvent être réutilisés
+    \item \textbf{Évolutivité} : Ajout de nouvelles fonctionnalités facilité
+\end{itemize}
+
+\subsection{Structure Détaillée des Packages}
+
+La structure du projet suit les conventions Java standard :
+
+\begin{lstlisting}[language=Java, caption=Structure complète des packages]
+com.baccalaureat/
+│
+├── Main.java                    # Point d'entrée de l'application
+│                                # - Initialise la base de données
+│                                # - Charge la vue principale
+│                                # - Configure la fenêtre JavaFX
+│
+├── controller/                  # Couche contrôleur (MVC)
+│   ├── MainController.java      # - Navigation principale
+│   │                            # - Gestion des boutons du menu
+│   │
+│   ├── GameController.java      # - Contrôleur mode solo
+│   │                            # - Gestion du timer
+│   │                            # - Validation des réponses
+│   │
+│   ├── LocalGameController.java # - Contrôleur multijoueur local
+│   │                            # - Synchronisation entre joueurs
+│   │                            # - Calcul des scores
+│   │
+│   ├── LocalMultiplayerSetupController.java
+│   │                            # - Configuration multijoueur local
+│   │                            # - Saisie des noms des joueurs
+│   │
+│   ├── CategoriesController.java # - CRUD des catégories
+│   │                              # - Ajout/Modification/Suppression
+│   │
+│   ├── SettingsController.java   # - Gestion des paramètres
+│   │                              # - Configuration API
+│   │                              # - Configuration timer
+│   │
+│   └── MultiplayerController.java # - Multijoueur en ligne
+│                                   # - Connexion Firebase
+│                                   # - Gestion des parties
+│
+├── model/                       # Couche modèle (MVC)
+│   ├── Category.java            # - Entité catégorie
+│   │                            # - id, name
+│   │
+│   ├── Word.java                # - Entité mot validé
+│   │                            # - id, word, letter, categoryId
+│   │
+│   ├── GameSession.java         # - Session de jeu
+│   │                            # - letter, playerName, answers
+│   │                            # - startTime, endTime
+│   │
+│   └── DatabaseManager.java     # - Gestionnaire de BDD (Singleton)
+│                                # - Initialisation des tables
+│                                # - Connexion SQLite
+│
+├── dao/                         # Data Access Object
+│   ├── CategoryDAO.java         # - Accès données catégories
+│   │                            # - CRUD complet
+│   │
+│   └── WordDAO.java             # - Accès données mots validés
+│                                # - Vérification validation
+│                                # - Insertion mots
+│
+├── service/                     # Services métier
+│   ├── WordValidationService.java
+│   │                            # - Validation des mots
+│   │                            # - Cache local + API
+│   │
+│   ├── AzureInferenceService.java
+│   │                            # - Intégration API Azure
+│   │                            # - Requêtes POST
+│   │
+│   ├── MultiplayerService.java  # - Multijoueur sockets (ancien)
+│   │
+│   └── FirebaseMultiplayerService.java
+│                                # - Multijoueur Firebase
+│                                # - Synchronisation temps réel
+│
+└── util/                        # Utilitaires
+    ├── ConfigManager.java       # - Gestion configuration (Singleton)
+    │                            # - Chargement properties
+    │                            # - Valeurs par défaut
+    │
+    └── ViewDatabase.java        # - Visualisation BDD (optionnel)
+\end{lstlisting}
+
+\subsection{Diagramme d'Architecture Détaillé}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    node distance=1.5cm and 2cm,
+    auto,
+    every node/.style={align=center, font=\small},
+    view/.style={rectangle, draw, fill=blue!20, minimum width=3cm, minimum height=1cm},
+    controller/.style={rectangle, draw, fill=green!20, minimum width=3cm, minimum height=1cm},
+    model/.style={rectangle, draw, fill=yellow!20, minimum width=3cm, minimum height=1cm},
+    dao/.style={rectangle, draw, fill=orange!20, minimum width=3cm, minimum height=1cm},
+    service/.style={rectangle, draw, fill=red!20, minimum width=3cm, minimum height=1cm},
+    util/.style={rectangle, draw, fill=purple!20, minimum width=3cm, minimum height=1cm}
+]
+    % Vue
+    \node[view] (view) {Vue\\FXML};
+    
+    % Contrôleurs
+    \node[controller, below=of view, xshift=-4cm] (mainCtrl) {MainController};
+    \node[controller, below=of view, xshift=0cm] (gameCtrl) {GameController};
+    \node[controller, below=of view, xshift=4cm] (multiCtrl) {MultiplayerController};
+    
+    % Services
+    \node[service, below=of gameCtrl, xshift=-2cm] (wordService) {WordValidation\\Service};
+    \node[service, below=of gameCtrl, xshift=2cm] (firebaseService) {Firebase\\Service};
+    
+    % DAO
+    \node[dao, below=of wordService, xshift=-2cm] (categoryDAO) {CategoryDAO};
+    \node[dao, below=of wordService, xshift=2cm] (wordDAO) {WordDAO};
+    
+    % Modèles
+    \node[model, below=of categoryDAO, xshift=-2cm] (category) {Category};
+    \node[model, below=of categoryDAO, xshift=0cm] (word) {Word};
+    \node[model, below=of categoryDAO, xshift=2cm] (session) {GameSession};
+    
+    % Utilitaires
+    \node[util, right=of firebaseService, xshift=2cm] (config) {ConfigManager};
+    
+    % Database Manager
+    \node[model, below=of session, xshift=1cm] (dbManager) {DatabaseManager};
+    
+    % Flèches Vue -> Contrôleurs
+    \draw[->, thick] (view) -- (mainCtrl);
+    \draw[->, thick] (view) -- (gameCtrl);
+    \draw[->, thick] (view) -- (multiCtrl);
+    
+    % Flèches Contrôleurs -> Services
+    \draw[->, thick] (gameCtrl) -- (wordService);
+    \draw[->, thick] (multiCtrl) -- (firebaseService);
+    
+    % Flèches Services -> DAO
+    \draw[->, thick] (wordService) -- (categoryDAO);
+    \draw[->, thick] (wordService) -- (wordDAO);
+    
+    % Flèches DAO -> Modèles
+    \draw[->, thick] (categoryDAO) -- (category);
+    \draw[->, thick] (wordDAO) -- (word);
+    
+    % Flèches Services -> Config
+    \draw[->, thick] (wordService) -- (config);
+    \draw[->, thick] (firebaseService) -- (config);
+    
+    % Flèches DAO -> Database Manager
+    \draw[->, thick] (categoryDAO) -- (dbManager);
+    \draw[->, thick] (wordDAO) -- (dbManager);
+    \draw[->, thick] (dbManager) -- (category);
+    \draw[->, thick] (dbManager) -- (word);
+    \draw[->, thick] (dbManager) -- (session);
+\end{tikzpicture}
+\caption{Diagramme complet de l'architecture MVC avec toutes les dépendances}
+\label{fig:architecture}
+\end{figure}
+
+\subsection{Flux de Données}
+
+\subsubsection{Flux de Validation d'un Mot}
+
+Le processus de validation d'un mot suit les étapes suivantes :
+
+\begin{enumerate}
+    \item L'utilisateur saisit un mot dans l'interface
+    \item Le contrôleur (GameController) reçoit l'événement
+    \item Le contrôleur appelle WordValidationService
+    \item Le service vérifie d'abord le cache local (WordDAO)
+    \item Si non trouvé, appel à l'API Azure (si activée)
+    \item Sinon, appel à l'API de dictionnaire
+    \item Le résultat est stocké en cache (WordDAO)
+    \item Le résultat est retourné au contrôleur
+    \item Le contrôleur met à jour la vue
+\end{enumerate}
+
+\subsubsection{Flux de Création d'une Partie Multijoueur}
+
+\begin{enumerate}
+    \item L'utilisateur clique sur "Créer une partie"
+    \item MultiplayerController génère un code de partie
+    \item FirebaseMultiplayerService crée la partie sur Firebase
+    \item Un code unique est généré et affiché
+    \item Le service écoute les événements Firebase
+    \item Quand un joueur rejoint, notification au contrôleur
+    \item Le contrôleur met à jour l'interface
+    \item Quand la partie démarre, synchronisation de la lettre
+    \item Les réponses sont synchronisées en temps réel
+\end{enumerate}
+
+\section{Fonctionnalités Détaillées}
+
+\subsection{Mode Solo}
+
+Le mode solo est le mode de jeu de base, permettant à un joueur de jouer individuellement contre le temps.
+
+\subsubsection{Fonctionnalités}
+
+\begin{itemize}
+    \item \textbf{Sélection de lettre} : Lettre aléatoire générée automatiquement (A-Z)
+    \item \textbf{Affichage des catégories} : Toutes les catégories configurées sont affichées
+    \item \textbf{Saisie des réponses} : Champs de texte pour chaque catégorie
+    \item \textbf{Timer} : Chronomètre décomptant de 5 minutes (configurable)
+    \item \textbf{Barre de progression} : Visualisation du temps restant
+    \item \textbf{Validation automatique} : Vérification en temps réel ou à la fin
+    \item \textbf{Affichage des résultats} : Score détaillé avec mots validés/invalidés
+\end{itemize}
+
+\subsubsection{Implémentation}
+
+Le GameController gère le mode solo :
+
+\begin{lstlisting}[language=Java, caption=Extrait de GameController - Initialisation]
+public void setCategories(List<Category> categories) {
+    this.categories = categories;
+    selectedLetter = MainController.getRandomLetter();
+    setupGame();
+}
+
+private void setupGame() {
+    // Configuration de l'interface
+    lblLetter.setText("Lettre: " + selectedLetter);
+    
+    // Création des champs de saisie
+    for (Category category : categories) {
+        TextField answerField = new TextField();
+        answerField.setPromptText("Entrez un mot...");
+        answerFields.put(category.getId(), answerField);
+        vboxCategories.getChildren().add(answerField);
+    }
+    
+    // Initialisation du timer
+    totalTime = configManager.getGameTimerSeconds();
+    timeRemaining = totalTime;
+    startTimer();
+}
+\end{lstlisting}
+
+\subsection{Mode Multijoueur Local}
+
+Le mode multijoueur local permet à deux joueurs de jouer sur la même machine.
+
+\subsubsection{Fonctionnalités}
+
+\begin{itemize}
+    \item Configuration des noms des deux joueurs
+    \item Partage de la même lettre aléatoire
+    \item Deux fenêtres indépendantes (une par joueur)
+    \item Synchronisation des résultats
+    \item Comparaison des scores en fin de partie
+    \item Affichage du gagnant
+\end{itemize}
+
+\subsection{Mode Multijoueur en Ligne (Firebase)}
+
+Le mode multijoueur en ligne utilise Firebase Realtime Database pour permettre à des joueurs distants de jouer ensemble.
+
+\subsubsection{Fonctionnalités}
+
+\begin{itemize}
+    \item \textbf{Création de partie} : Génération d'un code unique (5 caractères)
+    \item \textbf{Rejoindre une partie} : Connexion via le code de partie
+    \item \textbf{Synchronisation temps réel} : Mise à jour automatique des états
+    \item \textbf{Gestion des connexions} : Support de 2 joueurs maximum par partie
+    \item \textbf{Synchronisation des scores} : Comparaison automatique en fin de partie
+    \item \textbf{Nettoyage automatique} : Suppression des parties terminées
+\end{itemize}
+
+\subsubsection{Structure des Données Firebase}
+
+Les données sont stockées dans Firebase avec la structure suivante :
+
+\begin{lstlisting}[language=JSON, caption=Structure des données Firebase]
+{
+  "games": {
+    "ABC12": {
+      "gameId": "ABC12",
+      "letter": "A",
+      "status": "waiting|started|finished",
+      "createdAt": 1234567890,
+      "hostId": "uuid-joueur-1",
+      "categories": {
+        "1": {"id": 1, "name": "Ville"},
+        "2": {"id": 2, "name": "Pays"}
+      },
+      "players": {
+        "uuid-joueur-1": {
+          "name": "Joueur 1",
+          "isHost": true,
+          "joinedAt": 1234567890,
+          "finished": false,
+          "score": 5,
+          "answers": {
+            "1": "Amsterdam",
+            "2": "Allemagne"
+          }
+        },
+        "uuid-joueur-2": {
+          "name": "Joueur 2",
+          "isHost": false,
+          "joinedAt": 1234567891,
+          "finished": true,
+          "score": 3,
+          "answers": {...}
+        }
+      }
+    }
+  }
+}
+\end{lstlisting}
+
+\subsection{Gestion des Catégories}
+
+Le système de gestion des catégories permet une personnalisation complète du jeu.
+
+\subsubsection{Opérations CRUD}
+
+\begin{description}
+    \item[Create (Créer)] Ajout d'une nouvelle catégorie avec validation d'unicité
+    \item[Read (Lire)] Affichage de toutes les catégories dans une liste
+    \item[Update (Modifier)] Modification du nom d'une catégorie existante
+    \item[Delete (Supprimer)] Suppression d'une catégorie avec vérification des dépendances
+\end{description}
+
+\subsubsection{Catégories par Défaut}
+
+Au premier lancement, les catégories suivantes sont créées automatiquement :
+
+\begin{itemize}
+    \item Ville
+    \item Pays
+    \item Animal
+    \item Prénom
+    \item Métier
+    \item Fruit/Légume
+    \item Objet
+    \item Sport
+\end{itemize}
+
+\subsection{Système de Validation des Mots}
+
+Le système de validation est un composant clé de l'application, utilisant une approche multi-niveaux pour optimiser les performances.
+
+\subsubsection{Stratégie de Validation en Cascade}
+
+\begin{enumerate}
+    \item \textbf{Niveau 1 - Validation de format} : Vérification que le mot commence par la bonne lettre
+    \item \textbf{Niveau 2 - Cache local} : Recherche dans la base de données SQLite
+    \item \textbf{Niveau 3 - API Azure} : Si activée, validation via Azure Inference
+    \item \textbf{Niveau 4 - API Dictionnaire} : Validation via Free Dictionary API
+    \item \textbf{Niveau 5 - Mode permissif} : Acceptation si format valide (pour développement)
+\end{enumerate}
+
+\subsubsection{Implémentation Détaillée}
+
+\begin{lstlisting}[language=Java, caption=WordValidationService - Méthode complète de validation]
+public ValidationResult validateWord(String word, String letter, 
+                                     Category category) {
+    // Validation de format
+    if (word == null || word.trim().isEmpty()) {
+        return new ValidationResult(false, 
+            "Le mot ne peut pas être vide");
+    }
+    
+    if (!word.toLowerCase().startsWith(letter.toLowerCase())) {
+        return new ValidationResult(false, 
+            "Le mot doit commencer par la lettre '" + letter + "'");
+    }
+    
+    // Niveau 2 : Cache local
+    if (wordDAO.isWordValidated(word, letter, category.getId())) {
+        return new ValidationResult(true, 
+            "Mot validé (cache local)");
+    }
+    
+    // Niveau 3 : API Azure (prioritaire si activée)
+    if (configManager.isAzureApiEnabled()) {
+        boolean isValid = azureService.validateWord(word);
+        if (isValid) {
+            wordDAO.insertValidatedWord(word, letter, category.getId());
+            return new ValidationResult(true, 
+                "Mot validé via Azure API");
+        }
+    }
+    
+    // Niveau 4 : API Dictionnaire
+    String apiUrl = configManager.getApiUrl();
+    if (apiUrl != null && !apiUrl.isEmpty() && 
+        configManager.isApiEnabled()) {
+        boolean isValid = validateViaAPI(word, apiUrl);
+        if (isValid) {
+            wordDAO.insertValidatedWord(word, letter, category.getId());
+            return new ValidationResult(true, "Mot validé via API");
+        }
+    }
+    
+    // Niveau 5 : Mode permissif
+    if (word.length() >= 2 && word.matches("^[a-zA-ZÀ-ÿ]+$")) {
+        wordDAO.insertValidatedWord(word, letter, category.getId());
+        return new ValidationResult(true, 
+            "Mot accepté (format valide)");
+    }
+    
+    return new ValidationResult(false, 
+        "Le mot n'a pas été trouvé dans le dictionnaire");
+}
+\end{lstlisting}
+
+\section{Base de Données SQLite}
+
+\subsection{Architecture de la Base de Données}
+
+La base de données SQLite est embarquée dans l'application, ce qui signifie qu'aucune installation de serveur de base de données n'est requise. Le fichier \texttt{baccalaureat.db} est créé automatiquement au premier lancement.
+
+\subsection{Schéma Détaillé des Tables}
+
+\subsubsection{Table \texttt{categories}}
+
+Cette table stocke toutes les catégories disponibles dans le jeu.
+
+\begin{lstlisting}[language=SQL, style=sqlstyle, caption=Création de la table categories]
+CREATE TABLE IF NOT EXISTS categories (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE
+);
+
+-- Index pour améliorer les performances
+CREATE INDEX IF NOT EXISTS idx_categories_name 
+ON categories(name);
+\end{lstlisting}
+
+\textbf{Description des colonnes :}
+\begin{itemize}
+    \item \texttt{id} : Identifiant unique auto-incrémenté (clé primaire)
+    \item \texttt{name} : Nom de la catégorie (contrainte UNIQUE)
+\end{itemize}
+
+\subsubsection{Table \texttt{validated\_words}}
+
+Cette table sert de cache pour les mots validés, évitant les appels API répétés.
+
+\begin{lstlisting}[language=SQL, style=sqlstyle, caption=Création de la table validated_words]
+CREATE TABLE IF NOT EXISTS validated_words (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    word TEXT NOT NULL,
+    letter TEXT NOT NULL,
+    category_id INTEGER NOT NULL,
+    validated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (category_id) REFERENCES categories(id) 
+        ON DELETE CASCADE,
+    UNIQUE(word, letter, category_id)
+);
+
+-- Index composite pour les recherches
+CREATE INDEX IF NOT EXISTS idx_validated_words_lookup 
+ON validated_words(word, letter, category_id);
+\end{lstlisting}
+
+\textbf{Description des colonnes :}
+\begin{itemize}
+    \item \texttt{id} : Identifiant unique
+    \item \texttt{word} : Le mot validé
+    \item \texttt{letter} : La lettre avec laquelle le mot commence
+    \item \texttt{category_id} : Référence à la catégorie (clé étrangère)
+    \item \texttt{validated_at} : Date et heure de validation (timestamp)
+    \item Contrainte UNIQUE : Un même mot ne peut être validé qu'une fois pour une lettre/catégorie
+\end{itemize}
+
+\subsubsection{Table \texttt{game\_sessions}}
+
+Cette table enregistre toutes les sessions de jeu pour statistiques et historique.
+
+\begin{lstlisting}[language=SQL, style=sqlstyle, caption=Création de la table game_sessions]
+CREATE TABLE IF NOT EXISTS game_sessions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    letter TEXT NOT NULL,
+    player_name TEXT NOT NULL,
+    start_time TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    end_time TIMESTAMP,
+    is_multiplayer BOOLEAN DEFAULT 0,
+    session_id TEXT,
+    score INTEGER
+);
+\end{lstlisting}
+
+\textbf{Description des colonnes :}
+\begin{itemize}
+    \item \texttt{id} : Identifiant unique de la session
+    \item \texttt{letter} : Lettre utilisée pour cette session
+    \item \texttt{player_name} : Nom du joueur
+    \item \texttt{start_time} : Heure de début (auto)
+    \item \texttt{end_time} : Heure de fin (NULL si en cours)
+    \item \texttt{is_multiplayer} : Indicateur mode multijoueur
+    \item \texttt{session_id} : ID de session pour multijoueur
+    \item \texttt{score} : Score final du joueur
+\end{itemize}
+
+\subsubsection{Table \texttt{answers}}
+
+Cette table stocke toutes les réponses données par les joueurs.
+
+\begin{lstlisting}[language=SQL, style=sqlstyle, caption=Création de la table answers]
+CREATE TABLE IF NOT EXISTS answers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id INTEGER NOT NULL,
+    category_id INTEGER NOT NULL,
+    word TEXT NOT NULL,
+    is_valid BOOLEAN NOT NULL,
+    FOREIGN KEY (session_id) REFERENCES game_sessions(id) 
+        ON DELETE CASCADE,
+    FOREIGN KEY (category_id) REFERENCES categories(id) 
+        ON DELETE CASCADE
+);
+
+-- Index pour améliorer les jointures
+CREATE INDEX IF NOT EXISTS idx_answers_session 
+ON answers(session_id);
+CREATE INDEX IF NOT EXISTS idx_answers_category 
+ON answers(category_id);
+\end{lstlisting}
+
+\subsection{Gestionnaire de Base de Données (DatabaseManager)}
+
+La classe DatabaseManager utilise le pattern Singleton pour garantir une unique instance et une connexion unique à la base de données.
+
+\begin{lstlisting}[language=Java, caption=DatabaseManager - Pattern Singleton]
+public class DatabaseManager {
+    private static DatabaseManager instance;
+    private Connection connection;
+    private static final String DB_URL = "jdbc:sqlite:baccalaureat.db";
+    
+    private DatabaseManager() {
+        initializeDatabase();
+    }
+    
+    public static DatabaseManager getInstance() {
+        if (instance == null) {
+            synchronized (DatabaseManager.class) {
+                if (instance == null) {
+                    instance = new DatabaseManager();
+                }
+            }
+        }
+        return instance;
+    }
+    
+    private void initializeDatabase() {
+        try {
+            connection = DriverManager.getConnection(DB_URL);
+            createTables();
+            initializeDefaultCategories();
+        } catch (SQLException e) {
+            System.err.println("Erreur initialisation BDD: " 
+                + e.getMessage());
+        }
+    }
+    
+    public Connection getConnection() {
+        return connection;
+    }
+}
+\end{lstlisting}
+
+\subsubsection{Méthodes Principales}
+
+\begin{description}
+    \item[\texttt{getInstance()}] Retourne l'instance unique (Singleton thread-safe)
+    \item[\texttt{initializeDatabase()}] Initialise la connexion et crée les tables
+    \item[\texttt{createTables()}] Crée toutes les tables si elles n'existent pas
+    \item[\texttt{initializeDefaultCategories()}] Insère les catégories par défaut
+    \item[\texttt{getAllCategories()}] Récupère toutes les catégories
+\end{description}
+
+\section{Composants Principaux Détaillés}
+
+\subsection{Couche Modèle (Model)}
+
+\subsubsection{Classe Category}
+
+Représente une catégorie du jeu avec ses propriétés.
+
+\begin{lstlisting}[language=Java, caption=Classe Category complète]
+public class Category {
+    private int id;
+    private String name;
+    
+    // Constructeurs
+    public Category() {}
+    
+    public Category(int id, String name) {
+        this.id = id;
+        this.name = name;
+    }
+    
+    public Category(String name) {
+        this.name = name;
+    }
+    
+    // Getters et Setters
+    public int getId() { return id; }
+    public void setId(int id) { this.id = id; }
+    
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+    
+    @Override
+    public String toString() {
+        return name;
+    }
+    
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Category category = (Category) o;
+        return id == category.id;
+    }
+    
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
+    }
+}
+\end{lstlisting}
+
+\subsubsection{Classe GameSession}
+
+Représente une session de jeu avec toutes ses informations.
+
+\begin{lstlisting}[language=Java, caption=Classe GameSession]
+public class GameSession {
+    private String letter;
+    private String playerName;
+    private LocalDateTime startTime;
+    private LocalDateTime endTime;
+    private Map<Integer, String> answers;
+    private boolean isMultiplayer;
+    private String sessionId;
+    
+    public GameSession(String letter, String playerName) {
+        this.letter = letter;
+        this.playerName = playerName;
+        this.startTime = LocalDateTime.now();
+        this.answers = new HashMap<>();
+        this.isMultiplayer = false;
+    }
+    
+    public void addAnswer(int categoryId, String word) {
+        answers.put(categoryId, word);
+    }
+    
+    // Getters et Setters...
+}
+\end{lstlisting}
+
+\subsection{Couche DAO (Data Access Object)}
+
+\subsubsection{CategoryDAO - Méthodes Détaillées}
+
+\begin{lstlisting}[language=Java, caption=CategoryDAO - Méthodes principales]
+public class CategoryDAO {
+    private Connection connection;
+    
+    public CategoryDAO() {
+        this.connection = DatabaseManager.getInstance().getConnection();
+    }
+    
+    public List<Category> getAllCategories() {
+        List<Category> categories = new ArrayList<>();
+        String sql = "SELECT id, name FROM categories ORDER BY name";
+        
+        try (PreparedStatement stmt = connection.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+            
+            while (rs.next()) {
+                categories.add(new Category(
+                    rs.getInt("id"),
+                    rs.getString("name")
+                ));
+            }
+        } catch (SQLException e) {
+            System.err.println("Erreur récupération catégories: " 
+                + e.getMessage());
+        }
+        return categories;
+    }
+    
+    public boolean addCategory(String name) {
+        String sql = "INSERT INTO categories (name) VALUES (?)";
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+            stmt.setString(1, name);
+            return stmt.executeUpdate() > 0;
+        } catch (SQLException e) {
+            if (e.getErrorCode() == 19) { // UNIQUE constraint
+                System.err.println("Catégorie déjà existante");
+            }
+            return false;
+        }
+    }
+}
+\end{lstlisting}
+
+\subsection{Couche Service}
+
+\subsubsection{AzureInferenceService - Intégration API Azure}
+
+Ce service gère l'intégration avec l'API Azure Inference pour la validation des mots via intelligence artificielle.
+
+\begin{lstlisting}[language=Java, caption=AzureInferenceService - Validation via Azure]
+public boolean validateWord(String word) {
+    if (!configManager.isAzureApiEnabled()) {
+        return false;
+    }
+    
+    String apiKey = configManager.getAzureApiKey();
+    if (apiKey == null || apiKey.trim().isEmpty()) {
+        return false;
+    }
+    
+    try {
+        String apiUrl = configManager.getAzureApiUrl();
+        String model = configManager.getAzureApiModel();
+        
+        // Construction du prompt
+        String prompt = String.format(
+            "Réponds uniquement par 'OUI' si le mot '%s' " +
+            "est un mot valide en français, sinon réponds 'NON'.",
+            word
+        );
+        
+        // Construction du body JSON
+        JsonObject requestBody = new JsonObject();
+        requestBody.addProperty("model", model);
+        
+        JsonArray messages = new JsonArray();
+        JsonObject message = new JsonObject();
+        message.addProperty("role", "user");
+        message.addProperty("content", prompt);
+        messages.add(message);
+        requestBody.add("messages", messages);
+        requestBody.addProperty("temperature", 0.3);
+        requestBody.addProperty("max_tokens", 10);
+        
+        // Requête HTTP POST
+        RequestBody body = RequestBody.create(
+            requestBody.toString(), JSON);
+        Request request = new Request.Builder()
+            .url(apiUrl)
+            .post(body)
+            .addHeader("Content-Type", "application/json")
+            .addHeader("Authorization", "Bearer " + apiKey)
+            .build();
+        
+        try (Response response = httpClient.newCall(request).execute()) {
+            if (response.isSuccessful() && response.body() != null) {
+                return parseAzureResponse(response.body().string());
+            }
+        }
+    } catch (IOException e) {
+        System.err.println("Erreur API Azure: " + e.getMessage());
+    }
+    return false;
+}
+\end{lstlisting}
+
+\section{Configuration et Paramètres}
+
+\subsection{Fichier config.properties}
+
+Le fichier de configuration est créé automatiquement au premier lancement avec les valeurs par défaut suivantes :
+
+\begin{lstlisting}[language=Properties, caption=Fichier config.properties complet]
+# ============================================
+# Configuration Baccalauréat+
+# ============================================
+
+# API de dictionnaire (Free Dictionary API par défaut)
+api.url=https://api.dictionaryapi.dev/api/v2/entries/en/{word}
+api.enabled=true
+
+# Azure Inference API (optionnel)
+azure.api.url=https://models.inference.ai.azure.com/chat/completions
+azure.api.key=
+azure.api.enabled=false
+azure.api.model=gpt-4
+
+# Firebase Realtime Database (pour multijoueur en ligne)
+firebase.url=https://YOUR_PROJECT_ID-default-rtdb.firebaseio.com/games
+
+# Paramètres de jeu
+game.timer.seconds=300
+multiplayer.port=8888
+\end{lstlisting}
+
+\subsection{ConfigManager - Gestion de la Configuration}
+
+La classe ConfigManager implémente le pattern Singleton pour centraliser la gestion de la configuration.
+
+\begin{lstlisting}[language=Java, caption=ConfigManager - Méthodes principales]
+public class ConfigManager {
+    private static ConfigManager instance;
+    private static final String CONFIG_FILE = "config.properties";
+    private Properties properties;
+    
+    private ConfigManager() {
+        loadProperties();
+    }
+    
+    public static ConfigManager getInstance() {
+        if (instance == null) {
+            instance = new ConfigManager();
+        }
+        return instance;
+    }
+    
+    private void loadProperties() {
+        properties = new Properties();
+        File configFile = new File(CONFIG_FILE);
+        
+        if (!configFile.exists()) {
+            createDefaultConfig();
+        }
+        
+        try (FileInputStream fis = new FileInputStream(configFile)) {
+            properties.load(fis);
+        } catch (IOException e) {
+            System.err.println("Erreur chargement config: " 
+                + e.getMessage());
+            createDefaultConfig();
+        }
+    }
+    
+    // Méthodes getter/setter pour chaque propriété
+    public String getApiUrl() {
+        return properties.getProperty("api.url", "");
+    }
+    
+    public void setApiUrl(String url) {
+        properties.setProperty("api.url", url);
+        saveProperties();
+    }
+    
+    // ... autres méthodes
+}
+\end{lstlisting}
+
+\section{Interface Utilisateur (JavaFX)}
+
+\subsection{Structure des Fichiers FXML}
+
+Les fichiers FXML sont organisés dans \texttt{resources/com/baccalaureat/view/} :
+
+\begin{description}
+    \item[\texttt{main.fxml}] Menu principal avec 4 boutons (Solo, Multijoueur, Catégories, Paramètres)
+    \item[\texttt{game.fxml}] Écran de jeu avec lettre, catégories, timer, bouton validation
+    \item[\texttt{categories.fxml}] Interface CRUD pour la gestion des catégories
+    \item[\texttt{settings.fxml}] Formulaire de configuration des paramètres
+    \item[\texttt{multiplayer.fxml}] Interface de connexion multijoueur (créer/rejoindre)
+    \item[\texttt{styles.css}] Feuille de styles CSS pour le design
+\end{description}
+
+\subsection{Contrôleurs JavaFX}
+
+\subsubsection{MainController}
+
+Le contrôleur principal gère la navigation entre les différents écrans.
+
+\begin{lstlisting}[language=Java, caption=MainController - Navigation]
+public class MainController {
+    @FXML private Button btnSolo;
+    @FXML private Button btnMultiplayer;
+    @FXML private Button btnManageCategories;
+    @FXML private Button btnSettings;
+    
+    @FXML
+    public void initialize() {
+        categories = DatabaseManager.getInstance()
+            .getAllCategories();
+    }
+    
+    @FXML
+    private void onSoloClick() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass()
+                .getResource("/com/baccalaureat/view/game.fxml"));
+            Parent root = loader.load();
+            GameController controller = loader.getController();
+            controller.setGameMode(false);
+            controller.setCategories(categories);
+            
+            Stage stage = (Stage) btnSolo.getScene().getWindow();
+            stage.setScene(new Scene(root, 900, 700));
+        } catch (IOException e) {
+            showError("Erreur", 
+                "Impossible de charger l'écran: " + e.getMessage());
+        }
+    }
+    
+    // Méthodes similaires pour les autres boutons...
+}
+\end{lstlisting}
+
+\section{Installation, Compilation et Exécution}
+
+\subsection{Prérequis Système}
+
+\begin{itemize}
+    \item \textbf{Java} : Version 17 ou supérieure (LTS recommandée)
+    \item \textbf{Maven} : Version 3.6 ou supérieure
+    \item \textbf{Système d'exploitation} : Windows, Linux, ou macOS
+    \item \textbf{Connexion Internet} : Pour les APIs et Firebase (optionnel)
+    \item \textbf{Espace disque} : Environ 100 MB pour les dépendances
+\end{itemize}
+
+\subsection{Installation des Dépendances}
+
+Maven télécharge automatiquement toutes les dépendances lors de la première compilation :
+
+\begin{lstlisting}[style=bashstyle, caption=Installation avec Maven]
+# Vérifier l'installation de Java
+java -version
+
+# Vérifier l'installation de Maven
+mvn -version
+
+# Télécharger les dépendances
+mvn dependency:resolve
+\end{lstlisting}
+
+\subsection{Compilation du Projet}
+
+\begin{lstlisting}[style=bashstyle, caption=Commandes de compilation]
+# Nettoyer et compiler
+mvn clean compile
+
+# Compiler et créer le JAR
+mvn clean package
+
+# Compiler avec tests (si présents)
+mvn clean test
+\end{lstlisting}
+
+\subsection{Exécution de l'Application}
+
+\begin{lstlisting}[style=bashstyle, caption=Commandes d'exécution]
+# Méthode 1 : Exécution directe avec Maven
+mvn javafx:run
+
+# Méthode 2 : Exécution du JAR compilé
+java -jar target/baccalaureat-plus-1.0.0.jar
+
+# Méthode 3 : Exécution avec script (Windows)
+run.bat
+
+# Méthode 4 : Exécution avec script (Linux/Mac)
+chmod +x run.sh
+./run.sh
+\end{lstlisting}
+
+\section{Sécurité et Bonnes Pratiques}
+
+\subsection{Gestion des Erreurs}
+
+\subsubsection{Stratégie de Gestion}
+
+\begin{itemize}
+    \item \textbf{Try-Catch appropriés} : Chaque opération risquée est encapsulée
+    \item \textbf{Messages utilisateur} : Messages clairs et compréhensibles
+    \item \textbf{Logging} : Enregistrement des erreurs pour le débogage
+    \item \textbf{Gestion gracieuse} : L'application continue de fonctionner malgré les erreurs
+    \item \textbf{Validation des entrées} : Vérification avant traitement
+\end{itemize}
+
+\subsubsection{Exemple de Gestion d'Erreur}
+
+\begin{lstlisting}[language=Java, caption=Exemple de gestion d'erreur]
+public boolean addCategory(String name) {
+    if (name == null || name.trim().isEmpty()) {
+        throw new IllegalArgumentException(
+            "Le nom de la catégorie ne peut pas être vide");
+    }
+    
+    String sql = "INSERT INTO categories (name) VALUES (?)";
+    try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+        stmt.setString(1, name.trim());
+        return stmt.executeUpdate() > 0;
+    } catch (SQLException e) {
+        if (e.getErrorCode() == 19) { // Constraint violation
+            System.err.println("Catégorie déjà existante: " + name);
+            return false;
+        } else {
+            System.err.println("Erreur SQL: " + e.getMessage());
+            e.printStackTrace();
+            return false;
+        }
+    }
+}
+\end{lstlisting}
+
+\subsection{Sécurité des Données}
+
+\subsubsection{Prévention des Injections SQL}
+
+L'utilisation de \texttt{PreparedStatement} prévient les injections SQL :
+
+\begin{lstlisting}[language=Java, caption=Utilisation sécurisée de PreparedStatement]
+// ❌ DANGEREUX - Injection SQL possible
+String sql = "SELECT * FROM categories WHERE name = '" + name + "'";
+
+// ✅ SÉCURISÉ - Utilisation de PreparedStatement
+String sql = "SELECT * FROM categories WHERE name = ?";
+PreparedStatement stmt = connection.prepareStatement(sql);
+stmt.setString(1, name); // Paramètre sécurisé
+\end{lstlisting}
+
+\subsubsection{Gestion des Clés API}
+
+Les clés API sont stockées dans le fichier \texttt{config.properties} qui ne doit \textbf{JAMAIS} être commité dans un dépôt public. Utilisez \texttt{.gitignore} :
+
+\begin{lstlisting}[style=bashstyle, caption=.gitignore]
+# Fichiers de configuration sensibles
+config.properties
+*.db
+*.db-journal
+
+# Fichiers de build
+target/
+*.class
+\end{lstlisting}
+
+\section{Points Forts et Innovations}
+
+\subsection{Architecture}
+
+\begin{enumerate}
+    \item \textbf{Pattern MVC rigoureux} : Séparation claire des responsabilités
+    \item \textbf{Design Patterns} : Singleton, DAO, Observer
+    \item \textbf{Packages bien organisés} : Structure logique et modulaire
+    \item \textbf{Code réutilisable} : Services et DAO réutilisables
+\end{enumerate}
+
+\subsection{Fonctionnalités Techniques}
+
+\begin{enumerate}
+    \item \textbf{Validation multi-niveaux} : Cache + APIs multiples
+    \item \textbf{Multijoueur moderne} : Firebase Realtime Database
+    \item \textbf{Persistance robuste} : SQLite avec transactions
+    \item \textbf{Configuration flexible} : Fichier properties
+    \item \textbf{Interface moderne} : JavaFX avec FXML
+    \item \textbf{Gestion du temps} : Timer avec barre de progression
+\end{enumerate}
+
+\subsection{Qualité du Code}
+
+\begin{enumerate}
+    \item \textbf{Documentation} : Commentaires JavaDoc
+    \item \textbf{Conventions} : Respect des conventions Java
+    \item \textbf{Gestion d'erreurs} : Try-catch appropriés
+    \item \textbf{Performance} : Cache local, index base de données
+    \item \textbf{Sécurité} : PreparedStatement, validation
+\end{enumerate}
+
+\section{Améliorations Futures et Extensions}
+
+\subsection{Fonctionnalités Proposées}
+
+\begin{enumerate}
+    \item \textbf{Export de résultats} : PDF, CSV, Excel
+    \item \textbf{Statistiques avancées} : Graphiques, historique
+    \item \textbf{Classement} : Scores globaux, classement des joueurs
+    \item \textbf{Thèmes} : Mode sombre/clair, personnalisation
+    \item \textbf{Internationalisation} : Support français/arabe/anglais
+    \item \textbf{Multimédia} : Sons, animations, effets
+    \item \textbf{Multi-langues} : Validation en plusieurs langues
+    \item \textbf{Interface web} : Version web avec WebSockets
+    \item \textbf{Mobile} : Application Android/iOS
+    \item \textbf{IA avancée} : Suggestions de mots, aide contextuelle
+\end{enumerate}
+
+\subsection{Optimisations Techniques}
+
+\begin{itemize}
+    \item Mise en cache plus agressive
+    \item Pagination des résultats
+    \item Compression des données Firebase
+    \item Optimisation des requêtes SQL
+    \item Tests unitaires et d'intégration
+    \item CI/CD avec GitHub Actions
+\end{itemize}
+
+\section{Conclusion}
+
+Baccalauréat+ représente une implémentation complète et professionnelle du jeu traditionnel du Baccalauréat. Le projet démontre une maîtrise solide des concepts avancés de Java et de JavaFX, ainsi qu'une compréhension approfondie de l'architecture logicielle moderne.
+
+\subsection{Bilan Technique}
+
+\begin{itemize}
+    \item ✅ Architecture MVC propre et modulaire
+    \item ✅ Base de données bien structurée avec relations
+    \item ✅ Intégration d'APIs externes (dictionnaire, Azure, Firebase)
+    \item ✅ Interface utilisateur intuitive et moderne
+    \item ✅ Code documenté et suivant les bonnes pratiques
+    \item ✅ Gestion d'erreurs robuste
+    \item ✅ Configuration flexible
+    \item ✅ Multijoueur fonctionnel (local et en ligne)
+\end{itemize}
+
+\subsection{Acquis Pédagogiques}
+
+Ce projet a permis de développer les compétences suivantes :
+
+\begin{itemize}
+    \item Conception d'interfaces graphiques avec JavaFX
+    \item Gestion de base de données relationnelle (SQLite)
+    \item Communication avec APIs REST
+    \item Programmation réseau (Firebase, sockets)
+    \item Architecture logicielle (MVC, patterns)
+    \item Gestion de projet (Maven, structure)
+    \item Documentation technique
+\end{itemize}
+
+\subsection{Perspectives}
+
+L'application est fonctionnelle, stable et prête pour une utilisation en production. L'architecture modulaire permet facilement l'ajout de nouvelles fonctionnalités et l'évolution du projet.
+
+\vspace{1cm}
+
+\noindent
+\textit{Développé dans le cadre du Module Java Avancé}\\
+\textit{Enseignant : Pr. Mohammed Reda CHBIHI}\\
+\textit{Date : \today}\\
+\textit{Version du document : 1.0}
+
+\end{document}

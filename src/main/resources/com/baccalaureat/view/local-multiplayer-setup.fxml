@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="25" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.baccalaureat.controller.LocalMultiplayerSetupController" stylesheets="@styles.css">
+   <children>
+      <Label text="👥 Multijoueur Local" textAlignment="CENTER" styleClass="title">
+         <font>
+            <Font name="System Bold" size="32.0" />
+         </font>
+      </Label>
+      <Separator prefWidth="500.0" />
+      <VBox spacing="20" styleClass="vbox-container">
+         <children>
+            <VBox spacing="10">
+               <children>
+                  <Label text="👤 Nom du Joueur 1:" styleClass="subtitle">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="txtPlayer1Name" prefWidth="400.0" promptText="Entrez le nom du premier joueur" />
+               </children>
+            </VBox>
+            <VBox spacing="10">
+               <children>
+                  <Label text="👤 Nom du Joueur 2:" styleClass="subtitle">
+                     <font>
+                        <Font size="16.0" />
+                     </font>
+                  </Label>
+                  <TextField fx:id="txtPlayer2Name" prefWidth="400.0" promptText="Entrez le nom du deuxième joueur" />
+               </children>
+            </VBox>
+            <Label text="💡 Chaque joueur aura sa propre fenêtre pour jouer!" textAlignment="CENTER" wrapText="true" styleClass="subtitle">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+         </children>
+         <padding>
+            <Insets bottom="25.0" left="30.0" right="30.0" top="25.0" />
+         </padding>
+      </VBox>
+      <HBox alignment="CENTER" spacing="20">
+         <children>
+            <Button fx:id="btnBack" mnemonicParsing="false" onAction="#onBackClick" text="⬅️ Retour" styleClass="button-secondary" prefWidth="150.0" prefHeight="50.0">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Button>
+            <Button fx:id="btnStart" mnemonicParsing="false" onAction="#onStartClick" text="🚀 Commencer" styleClass="button-primary" prefWidth="200.0" prefHeight="50.0">
+               <font>
+                  <Font name="System Bold" size="16.0" />
+               </font>
+            </Button>
+         </children>
+      </HBox>
+   </children>
+   <padding>
+      <Insets bottom="30.0" left="50.0" right="50.0" top="30.0" />
+   </padding>
+</VBox>
